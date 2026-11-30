@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Glasses, LayoutGrid, RotateCcw, Sun, Tag } from 'lucide-react'
+import { ArrowLeft, Glasses, LayoutGrid, RotateCcw, SlidersHorizontal, Sun } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { frames } from '../../data'
 import { formatPrice } from '../../utils/formatPrice'
@@ -193,8 +193,8 @@ export function PruebaVirtual() {
                 // Lleva a la página de la montura con el cotizador ya abierto (ver Producto.tsx).
                 onClick={() => navigate(`/producto/${seleccionada.id}`, { state: { abrirCotizador: true, color: elegida?.color.id } })}
               >
-                <Tag size={18} aria-hidden="true" />
-                Cotizar esta montura
+                <SlidersHorizontal size={18} aria-hidden="true" />
+                Personaliza tus lentes
               </button>
             )}
             <button type="button" className="camara__accion" onClick={() => navigate('/catalogo')}>

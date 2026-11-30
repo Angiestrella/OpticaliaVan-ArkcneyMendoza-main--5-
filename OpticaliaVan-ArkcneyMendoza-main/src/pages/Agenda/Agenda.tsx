@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Calendar,
   Check,
@@ -218,6 +218,7 @@ export function Agenda() {
             <div><dt>Horario preferido</dt><dd>{horario?.label}</dd></div>
           </dl>
           <p>La fecha y el horario son preferencias. El equipo confirmará la disponibilidad por WhatsApp en {contacto.tiempoRespuesta}.</p>
+          <p>Al enviar tu solicitud aceptas nuestra <Link to="/politica-de-datos">política de tratamiento de datos</Link>.</p>
         </div>
 
         <div className="agenda__section">

@@ -1,4 +1,13 @@
 {
   "whatsapp": "573225193785",
-  "tiempoRespuesta": "menos de media hora"
+  "tiempoRespuesta": "menos de media hora",
+  "empresa": {
+    "razonSocial": "Van-Arcken y Mendoza Óptica SAS",
+    "nit": "901.167.335-8",
+    "direccion": "Cra. 48 #19 Sur-29, Jumbo Las Vegas, local 1001, Envigado, Antioquia",
+    "correo": "opticaliavym@gmail.com",
+    "telefono": "+57 322 519 3785",
+    "horario": "Lunes a viernes de 9 a.m. a 6 p.m. · Sábados de 9 a.m. a 4 p.m.",
+    "horarioCorto": "Lun a vie 9 a.m.–6 p.m. · Sáb 9 a.m.–4 p.m."
+  }
 }

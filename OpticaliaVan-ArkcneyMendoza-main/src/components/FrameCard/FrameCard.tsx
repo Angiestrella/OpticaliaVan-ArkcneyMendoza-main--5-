@@ -84,7 +84,7 @@ export function FrameCard({ frame, accion = 'cotizar' }: { frame: Frame; accion?
       </div>
       {accion === 'cotizar' ? (
         <button type="button" className="frame-card__quote" onClick={() => setCotizarOpen(true)}>
-          Cotizar
+          Personalizar
         </button>
       ) : (
         // "Ver detalle" es solo de esta gafa; el catálogo completo de la
@@ -94,7 +94,7 @@ export function FrameCard({ frame, accion = 'cotizar' }: { frame: Frame; accion?
         </Link>
       )}
 
-      {cotizarOpen && <CotizarPanel frame={frame} onClose={() => setCotizarOpen(false)} />}
+      {cotizarOpen && <CotizarPanel frame={frame} color={selected?.label} onClose={() => setCotizarOpen(false)} />}
     </article>
   )
 }

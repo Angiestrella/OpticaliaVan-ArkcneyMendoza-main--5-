@@ -141,11 +141,6 @@
   font-weight: 400;
   line-height: 1.45;
 }
-.cotizar__option-price {
-  flex-shrink: 0;
-  font-weight: 600;
-}
-
 .cotizar__footer {
   flex-shrink: 0;
   padding: $space-5 $space-6;
@@ -153,17 +148,12 @@
   background-color: $color-white;
 }
 
-.cotizar__total {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.cotizar__note {
-  margin: $space-2 0 $space-4;
-  font-size: 13px;
-  color: rgba($color-black, 0.6);
+// Aviso de arriba: el equipo asesora y da el precio por WhatsApp.
+.cotizar__intro {
+  margin: 0 0 $space-5;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba($color-black, 0.72);
 }
 
 .cotizar__advisor {
@@ -195,6 +185,18 @@
 
   svg {
     color: $color-blue;
+  }
+}
+
+// Aviso de la política de datos, debajo de "Te respondemos…".
+.cotizar__legal {
+  margin: $space-1 0 0;
+  color: rgba($color-black, 0.62);
+  font-size: 11px;
+  text-align: center;
+
+  a {
+    color: $color-azul-texto;
   }
 }
 
@@ -259,11 +261,6 @@
       rgba($color-black, 0.22) 100%
     );
   box-shadow: 0 2px 5px rgba($color-black, 0.18);
-
-  &--big {
-    width: 40px;
-    height: 40px;
-  }
 }
 
 .cotizar__tinte-copy {
@@ -280,27 +277,6 @@
     color: rgba($color-black, 0.62);
     font-size: 11px;
     line-height: 1.35;
-  }
-}
-
-.cotizar__tinte-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: $space-3;
-  margin-top: $space-3;
-  padding: $space-3;
-  border-radius: $radius-md;
-  background: $color-white;
-
-  strong {
-    font-size: 14px;
-  }
-
-  p {
-    margin: $space-1 0 0;
-    color: rgba($color-black, 0.72);
-    font-size: 12px;
-    line-height: 1.5;
   }
 }
 

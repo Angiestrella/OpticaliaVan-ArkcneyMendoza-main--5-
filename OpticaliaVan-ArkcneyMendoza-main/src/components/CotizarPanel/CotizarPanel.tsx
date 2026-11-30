@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { Clock } from 'lucide-react'
-// lens-options.json: precios de ejemplo, pendientes de definir con la óptica.
+// lens-options.json: opciones para los lentes, sin precios (el equipo asesora por WhatsApp).
 import { contacto, opcionesLente } from '../../data'
 import type { Frame } from '../../data/types'
 import { formatPrice } from '../../utils/formatPrice'
@@ -10,15 +11,16 @@ import { useFlechas } from '../../utils/useFlechas'
 import { buildWhatsappUrl } from '../../utils/whatsapp'
 import './CotizarPanel.scss'
 
-function priceLabel(price: number) {
-  return price > 0 ? `+ ${formatPrice(price)}` : 'Con el asesor'
-}
-
+// Ventana "Opciones para tus lentes": muestra qué se le puede agregar a los
+// lentes, sin precios. Lo que la persona marque va en el mensaje de WhatsApp.
 export function CotizarPanel({
   frame,
+  color,
   onClose,
 }: {
   frame: Frame
+  /** Color que se está viendo; va en el mensaje de WhatsApp. */
+  color?: string
   onClose: () => void
 }) {
   const [materialId, setMaterialId] = useState<string | null>(null)
@@ -29,18 +31,12 @@ export function CotizarPanel({
   const material = opcionesLente.materiales.find((m) => m.id === materialId)
   const filtros = opcionesLente.filtros.filter((f) => filtroIds.includes(f.id))
   const tinte = opcionesLente.tintes.find((t) => t.id === tinteId)
-  const detalleTinteRef = useRef<HTMLDivElement>(null)
-
-  // La explicación aparece debajo de las 12 tarjetas: se muestra al elegir un tinte.
-  useEffect(() => {
-    if (tinteId) detalleTinteRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [tinteId])
 
   const dialogoRef = useRef<HTMLDivElement>(null)
   const cerrarRef = useRef<HTMLButtonElement>(null)
 
   // Al abrirse, el foco del teclado entra a la ventana (botón Cerrar); al
-  // cerrarse, vuelve a donde estaba (por ejemplo, el botón "Cotizar").
+  // cerrarse, vuelve a donde estaba (por ejemplo, el botón "Personaliza tus lentes").
   useEffect(() => {
     const anterior = document.activeElement as HTMLElement | null
     cerrarRef.current?.focus({ preventScroll: true })
@@ -73,40 +69,35 @@ export function CotizarPanel({
     return () => window.removeEventListener('keydown', alPresionarTecla)
   }, [onClose])
 
-  const total =
-    frame.price +
-    (material?.price ?? 0) +
-    filtros.reduce((sum, f) => sum + f.price, 0)
-
   function toggleMaterial(id: string) {
     setMaterialId((actual) => (actual === id ? null : id))
   }
 
   function toggleFiltro(id: string) {
-    // Al quitar "Tinte terapéutico" también se olvida el tinte elegido.
+    // Al quitar "Filtro terapéutico" también se olvida el filtro elegido.
     if (id === 'tinte' && filtroIds.includes(id)) setTinteId(null)
     setFiltroIds((actual) => alternar(actual, id))
   }
 
   function nombreFiltro(f: { id: string; label: string }) {
-    if (f.id !== 'tinte') return f.label
-    return `${f.label}: ${tinte ? `${tinte.nombre}, ${tinte.color.toLowerCase()}` : 'por definir con el optómetra'}`
+    if (f.id !== 'tinte' || !tinte) return f.label
+    return `${f.label} (${tinte.nombre}, ${tinte.color.toLowerCase()})`
   }
 
-  const mensaje = [
-    'Hola, quiero cotizar unas gafas:',
-    `• Montura (sin lentes): ${frame.name} (${frame.brand}) — ${formatPrice(frame.price)}`,
-    material
-      ? `• Material del lente: ${material.label} (${priceLabel(material.price)})`
-      : '',
-    filtros.length > 0
-      ? `• Filtros: ${filtros.map((f) => `${nombreFiltro(f)} (${priceLabel(f.price)})`).join(', ')}`
-      : '',
-    `Total aproximado: ${formatPrice(total)}`,
-    'Te enviaré mi fórmula por este chat para confirmar el precio exacto.',
-  ]
-    .filter((linea) => linea !== '')
-    .join('\n')
+  // El mensaje cambia según lo que la persona marque.
+  const montura = color ? `${frame.name} (${color.toLowerCase()})` : frame.name
+  const elegidas = [material?.label, ...filtros.map(nombreFiltro)].filter(
+    (opcion): opcion is string => Boolean(opcion),
+  )
+  const mensaje =
+    elegidas.length === 0
+      ? `Hola, me interesa la montura ${montura} y quiero asesoría sobre las opciones para mis lentes.`
+      : [
+          `Hola, me interesa la montura ${montura}.`,
+          'Me interesan estas opciones para mis lentes:',
+          ...elegidas.map((opcion) => `• ${opcion}`),
+          '¿Me pueden asesorar?',
+        ].join('\n')
 
   // Se dibuja directo en <body>: así se ve bien aunque se abra desde una
   // tarjeta con movimiento (catálogo) o encima de la cámara (probador).
@@ -125,7 +116,7 @@ export function CotizarPanel({
         aria-labelledby="cotizar-titulo"
       >
         <div className="cotizar__header">
-          <h2 id="cotizar-titulo">Cotizar</h2>
+          <h2 id="cotizar-titulo">Opciones para tus lentes</h2>
           <button
             ref={cerrarRef}
             type="button"
@@ -138,6 +129,13 @@ export function CotizarPanel({
         </div>
 
         <div className="cotizar__body" ref={flechasOpciones}>
+          <p className="cotizar__intro">
+            Estas son las opciones que puedes agregar a tus lentes. No todas sirven para todos los
+            casos: según tu fórmula y tu día a día, nuestro equipo te recomienda la que más te
+            conviene y te da el precio. Escríbenos por WhatsApp y, si tienes tu fórmula, envíanos
+            una foto para asesorarte mejor.
+          </p>
+
           <div className="cotizar__frame">
             <div>
               <p className="cotizar__label">Montura (sin lentes)</p>
@@ -155,11 +153,11 @@ export function CotizarPanel({
                 key={m.id}
                 type="button"
                 aria-pressed={materialId === m.id}
+                aria-label={`${m.label}: ${m.descripcion}`}
                 className={`cotizar__option ${materialId === m.id ? 'cotizar__option--selected' : ''}`}
                 onClick={() => toggleMaterial(m.id)}
               >
                 <span className="cotizar__option-copy"><strong>{m.label}</strong><small>{m.descripcion}</small></span>
-                <span className="cotizar__option-price">{priceLabel(m.price)}</span>
               </button>
             ))}
           </div>
@@ -171,15 +169,15 @@ export function CotizarPanel({
                 <button
                   type="button"
                   aria-pressed={filtroIds.includes(f.id)}
+                  aria-label={`${f.label}: ${f.descripcion}`}
                   className={`cotizar__option ${filtroIds.includes(f.id) ? 'cotizar__option--selected' : ''}`}
                   onClick={() => toggleFiltro(f.id)}
                 >
                   <span className="cotizar__option-copy"><strong>{f.label}</strong><small>{f.descripcion}</small></span>
-                  <span className="cotizar__option-price">{priceLabel(f.price)}</span>
                 </button>
                 {f.id === 'tinte' && filtroIds.includes('tinte') && (
                   <fieldset className="cotizar__tintes" aria-labelledby="cotizar-tintes-title">
-                    <p id="cotizar-tintes-title" className="cotizar__tintes-title">Elige el tinte terapéutico</p>
+                    <p id="cotizar-tintes-title" className="cotizar__tintes-title">¿Cuál filtro te interesa?</p>
                     <div className="cotizar__tintes-list">
                       {opcionesLente.tintes.map((t) => (
                         <button
@@ -198,17 +196,8 @@ export function CotizarPanel({
                         </button>
                       ))}
                     </div>
-                    {tinte && (
-                      <div ref={detalleTinteRef} className="cotizar__tinte-detail" aria-live="polite">
-                        <span className="cotizar__tinte-ball cotizar__tinte-ball--big" style={{ backgroundColor: tinte.swatch }} aria-hidden="true" />
-                        <div>
-                          <strong>{tinte.nombre} · {tinte.color}</strong>
-                          <p>{tinte.detalle}</p>
-                        </div>
-                      </div>
-                    )}
                     <p className="cotizar__tintes-note">
-                      Los colores son aproximados. El optómetra confirma qué filtro te conviene según tu caso.
+                      Los colores son aproximados. Nuestro equipo te dice qué filtro te conviene según tu caso.
                     </p>
                   </fieldset>
                 )}
@@ -218,26 +207,20 @@ export function CotizarPanel({
         </div>
 
         <div className="cotizar__footer">
-          <div className="cotizar__total">
-            <span>Total aproximado</span>
-            <span>{formatPrice(total)}</span>
-          </div>
-          <p className="cotizar__note">
-            El precio de la montura no incluye los lentes. El total suma los
-            lentes y filtros que elegiste y es aproximado: el valor exacto se
-            confirma con tu fórmula.
-          </p>
           <a
             className="cotizar__advisor"
             href={buildWhatsappUrl(contacto.whatsapp, mensaje)}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Contactar con asesor
+            Pedir asesoría
           </a>
           <p className="cotizar__response">
             <Clock size={14} aria-hidden="true" />
             Te respondemos en {contacto.tiempoRespuesta} por WhatsApp.
+          </p>
+          <p className="cotizar__legal">
+            Al escribirnos aceptas nuestra <Link to="/politica-de-datos" onClick={onClose}>política de datos</Link>.
           </p>
         </div>
       </div>

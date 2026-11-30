@@ -190,31 +190,40 @@ export function Producto() {
             </div>
           </div>}
 
-          <section className="producto__details" aria-labelledby="producto-detalles">
-            <h2 id="producto-detalles" className="producto__section-title">Detalles de la montura</h2>
-            <dl>
-              <div><dt>Marca</dt><dd>{frame.brand}</dd></div>
-              <div><dt>Tipo</dt><dd>{categoriaDe(frame).tipo}</dd></div>
-              <div><dt>Color seleccionado</dt><dd>{selected?.label ?? '—'}</dd></div>
-              <div><dt>Colores disponibles</dt><dd>{frame.colors.map((color) => color.label).join(', ')}</dd></div>
-              {selected?.referencia && <div><dt>Referencia</dt><dd>{selected.referencia}</dd></div>}
-            </dl>
-          </section>
-
-          <p className="producto__price-note">El precio mostrado es de la montura. El valor de los lentes se confirma según tu fórmula y las opciones que elijas.</p>
-
+          {/* El botón va antes de los detalles: así se ve al entrar, sin tener que bajar. */}
           <button
             type="button"
             className="producto__buy-btn"
             onClick={() => setCotizarOpen(true)}
           >
-            Cotizar
+            Personaliza tus lentes
           </button>
+
+          <p className="producto__price-note">El precio mostrado es de la montura. El valor de los lentes se confirma según tu fórmula y las opciones que elijas.</p>
+
+          <section className="producto__details" aria-labelledby="producto-detalles">
+            <h2 id="producto-detalles" className="producto__section-title">Detalles de la montura</h2>
+            <dl>
+              <div><dt>Marca</dt><dd>{frame.brand}</dd></div>
+              <div><dt>Tipo</dt><dd>{categoriaDe(frame).tipo}</dd></div>
+              {/* Con un solo color basta "Color" (la referencia queda a su lado).
+                  Con varios, se nombran todos: los círculos del selector no dicen el nombre. */}
+              {frame.colors.length > 1 ? (
+                <>
+                  <div><dt>Color seleccionado</dt><dd>{selected?.label ?? '—'}</dd></div>
+                  <div><dt>Colores disponibles</dt><dd>{frame.colors.map((color) => color.label).join(', ')}</dd></div>
+                </>
+              ) : (
+                <div><dt>Color</dt><dd>{selected?.label ?? '—'}</dd></div>
+              )}
+              {selected?.referencia && <div><dt>Referencia</dt><dd>{selected.referencia}</dd></div>}
+            </dl>
+          </section>
         </div>
       </div>
 
       {cotizarOpen && (
-        <CotizarPanel frame={frame} onClose={() => setCotizarOpen(false)} />
+        <CotizarPanel frame={frame} color={selected?.label} onClose={() => setCotizarOpen(false)} />
       )}
     </section>
   )

@@ -11,6 +11,8 @@ const TestGafas = lazy(() => import('./pages/TestGafas/TestGafas').then((m) => (
 const PruebaVirtual = lazy(() => import('./pages/PruebaVirtual/PruebaVirtual').then((m) => ({ default: m.PruebaVirtual })))
 const Agenda = lazy(() => import('./pages/Agenda/Agenda').then((m) => ({ default: m.Agenda })))
 const Conocenos = lazy(() => import('./pages/Conocenos/Conocenos').then((m) => ({ default: m.Conocenos })))
+const PoliticaDatos = lazy(() => import('./pages/Legal/PoliticaDatos').then((m) => ({ default: m.PoliticaDatos })))
+const Condiciones = lazy(() => import('./pages/Legal/Condiciones').then((m) => ({ default: m.Condiciones })))
 const NoEncontrada = lazy(() => import('./pages/NoEncontrada/NoEncontrada').then((m) => ({ default: m.NoEncontrada })))
 
 // Mapa de rutas del sitio. Todas van dentro de <Layout> (barra, contenido y pie).
@@ -25,6 +27,8 @@ function App() {
         <Route path="prueba-virtual" element={<PruebaVirtual />} />
         <Route path="agenda" element={<Agenda />} />
         <Route path="conocenos" element={<Conocenos />} />
+        <Route path="politica-de-datos" element={<PoliticaDatos />} />
+        <Route path="condiciones-de-compra" element={<Condiciones />} />
         {/* La página vieja "¿Quieres realizar el test?" ahora lleva directo al test. */}
         <Route path="encuentra-tus-gafas" element={<Navigate to="/que-gafas-van-contigo" replace />} />
         {/* Cualquier otra dirección: aviso de página no encontrada. */}

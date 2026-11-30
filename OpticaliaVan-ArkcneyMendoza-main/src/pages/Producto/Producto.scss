@@ -348,8 +348,9 @@
   line-height: 1.55;
 }
 
+// Va debajo del botón "Personaliza tus lentes" y antes de los detalles.
 .producto__price-note {
-  margin: 0 0 $space-5;
+  margin: $space-3 0 $space-6;
   color: rgba($color-black, 0.62);
   font-size: 13px;
   line-height: 1.6;

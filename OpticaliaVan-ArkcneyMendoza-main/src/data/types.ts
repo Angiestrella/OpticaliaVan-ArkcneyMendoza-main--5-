@@ -35,11 +35,10 @@ export interface ColorOption {
   hex: string
 }
 
-// lens-options.json
+// lens-options.json — sin precios: el equipo asesora y da el valor por WhatsApp.
 export interface OpcionLente {
   id: string
   label: string
-  price: number
   descripcion: string
 }
 
@@ -49,7 +48,6 @@ export interface TinteTerapeutico {
   color: string
   swatch: string
   uso: string
-  detalle: string
 }
 
 export interface OpcionesLente {
@@ -62,4 +60,14 @@ export interface OpcionesLente {
 export interface Contacto {
   whatsapp: string
   tiempoRespuesta: string
+  // Datos legales de la empresa (pie de página, política de datos y condiciones).
+  empresa: {
+    razonSocial: string
+    nit: string
+    direccion: string
+    correo: string
+    telefono: string
+    horario: string
+    horarioCorto: string
+  }
 }

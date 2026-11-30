@@ -1,0 +1,115 @@
+@use "../../styles/variables" as *;
+
+// Páginas legales (política de datos y condiciones de compra): una columna
+// de lectura cómoda, con la misma tipografía y colores del resto del sitio.
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 72px) $space-6 clamp(56px, 9vw, 96px);
+  color: $color-black;
+
+  section {
+    margin-top: $space-8;
+  }
+
+  h2 {
+    margin: 0 0 $space-3;
+    color: $color-azul-titulo;
+    font-size: 20px;
+  }
+
+  p,
+  li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba($color-black, 0.82);
+  }
+
+  p {
+    margin: 0 0 $space-3;
+  }
+
+  ul {
+    margin: 0 0 $space-3;
+    padding-left: $space-6;
+  }
+
+  li + li {
+    margin-top: $space-2;
+  }
+
+  a {
+    color: $color-azul-texto;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.legal__header {
+  padding-bottom: $space-6;
+  border-bottom: 1px solid rgba($color-black, 0.1);
+
+  h1 {
+    margin: 0 0 $space-3;
+    color: $color-azul-titulo;
+    font-size: clamp(28px, 4.4vw, 42px);
+    line-height: 1.15;
+  }
+}
+
+.legal__eyebrow {
+  margin: 0 0 $space-2;
+  color: $color-blue-texto;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legal .legal__fecha {
+  margin: 0 0 $space-4;
+  color: rgba($color-black, 0.65);
+  font-size: 13px;
+}
+
+.legal .legal__intro {
+  margin: 0;
+  font-size: 17px;
+}
+
+.legal__empresa {
+  display: grid;
+  gap: $space-2;
+  margin: $space-4 0 0;
+  padding: $space-5;
+  border-radius: $radius-lg;
+  background: $color-sand;
+  font-size: 14px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: $space-3;
+  }
+
+  dt {
+    color: rgba($color-black, 0.65);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .legal {
+    padding-inline: $space-5;
+  }
+
+  .legal__empresa > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

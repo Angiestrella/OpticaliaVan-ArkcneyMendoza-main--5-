@@ -203,6 +203,12 @@
     font-size: 12px;
     line-height: 1.5;
   }
+  > p + p {
+    margin-top: $space-2;
+  }
+  > p a {
+    color: $color-azul-texto;
+  }
 }
 
 .agenda__navigation {

@@ -53,7 +53,7 @@ export function Layout() {
       </main>
       <Footer />
       {/* No en la agenda ni en el probador: taparía sus botones y la fila de
-          monturas (el probador ya tiene "Cotizar esta montura"). */}
+          monturas (el probador ya tiene "Personaliza tus lentes"). */}
       {!['/agenda', '/prueba-virtual'].includes(normalizarRuta(pathname)) && <WhatsAppFloat />}
     </>
   )

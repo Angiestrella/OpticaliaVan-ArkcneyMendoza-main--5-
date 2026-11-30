@@ -86,6 +86,22 @@ $logo-ancho: 124px;
   font-size: 14px;
   line-height: 1.6;
 }
+// Horario: mismo aspecto que los enlaces de contacto, pero sin ser enlace.
+.footer__contact p.footer__horario {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: $space-2;
+  margin: 0;
+  line-height: 1.5;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  span span {
+    display: block;
+  }
+}
 // "Consultar por WhatsApp ↗": si se parte en dos líneas, la flecha sigue pegada a "WhatsApp".
 .footer__contact a:last-child {
   display: inline;
@@ -157,6 +173,16 @@ $logo-ancho: 124px;
 }
 
 // Tablet: el video un poco más chico, mismos tres bloques.
+// En computador el botón flotante de WhatsApp (abajo a la derecha, ~225 px con
+// su margen) quedaba encima del final de esta línea. Se deja libre ese espacio:
+// el texto pasa a otra línea antes de llegar al botón. En pantallas anchas, el
+// margen que ya tiene el pie cuenta como parte de ese espacio.
+@media (min-width: 1025px) {
+  .footer__bottom {
+    padding-right: max(#{$space-6}, calc(250px - (100vw - #{$footer-ancho}) / 2));
+  }
+}
+
 @media (max-width: 1024px) {
   .footer__main {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);

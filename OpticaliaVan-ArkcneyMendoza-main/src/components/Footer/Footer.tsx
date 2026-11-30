@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MessageCircle, Phone } from 'lucide-react'
 import { contacto } from '../../data'
 import { useEnlacesSitio } from '../../utils/sitemap'
 import { buildWhatsappUrl } from '../../utils/whatsapp'
@@ -82,6 +82,12 @@ export function Footer() {
           <p>Estamos para ayudarte a encontrar tus próximas gafas.</p>
           <a href={`tel:+${contacto.whatsapp}`}><Phone size={17} /> +57 322 519 3785</a>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Consultar por <span className="footer__nowrap">WhatsApp <ArrowUpRight size={16} /></span></a>
+          <a href={`mailto:${contacto.empresa.correo}`}><Mail size={17} /> {contacto.empresa.correo}</a>
+          <p className="footer__horario">
+            <Clock size={17} aria-hidden="true" />
+            {/* Una línea por tramo ("Lun a vie…" / "Sáb…"), para que no se parta a la mitad. */}
+            <span>{contacto.empresa.horarioCorto.split(' · ').map((tramo) => <span key={tramo}>{tramo}</span>)}</span>
+          </p>
         </div>
       </div>
 
@@ -94,7 +100,9 @@ export function Footer() {
           <p>Una mirada más clara a lo que te hace único.</p>
         </div>
         <div className="footer__legal">
-          <span>© {currentYear} Opticalia Van-Arcken &amp; Mendoza</span>
+          <span>© {currentYear} {contacto.empresa.razonSocial} · NIT {contacto.empresa.nit}</span>
+          <Link to="/politica-de-datos">Política de datos</Link>
+          <Link to="/condiciones-de-compra">Condiciones de compra</Link>
           <Link to="/">Volver al inicio <span aria-hidden="true">↑</span></Link>
         </div>
       </div>
