@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Las direcciones viejas llevan a la oficial (opticaliavym.com), a la misma página. -->
+    <script>
+      (function () {
+        var viejas = ['opticalia-vanarcken-mendoza.web.app', 'opticalia-vanarcken-mendoza.firebaseapp.com']
+        var host = location.hostname
+        var ruta = location.pathname
+        // GitHub Pages pone el nombre del repositorio al principio de la ruta.
+        if (host === 'angiestrella.github.io') ruta = ruta.replace(/^\/[^/]+/, '') || '/'
+        else if (viejas.indexOf(host) === -1) return
+        location.replace('https://opticaliavym.com' + ruta + location.search + location.hash)
+      })()
+    </script>
     <link rel="icon" type="image/png" href="/favicon-opticalia.png" />
     <link rel="apple-touch-icon" href="/favicon-opticalia.png" />
     <meta name="theme-color" content="#0079a6" />

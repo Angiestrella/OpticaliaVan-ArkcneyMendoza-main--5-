@@ -2,9 +2,9 @@
 
 Sitio de la óptica Opticalia Van-Arcken & Mendoza (Jumbo Las Vegas, Envigado). Permite ver el catálogo de monturas, hacer un test para descubrir qué gafas van con tu rostro, probarse gafas con la cámara, cotizar lentes y agendar una cita por WhatsApp.
 
-**Publicado en:** https://opticalia-vanarcken-mendoza.web.app (Firebase Hosting, dirección oficial)
+**Publicado en:** https://opticaliavym.com (dominio propio en Cloudflare, servido por Firebase Hosting; dirección oficial). Las direcciones viejas (`opticalia-vanarcken-mendoza.web.app` y la copia de GitHub Pages) llevan solas a esta, con un script al inicio de `index.html`.
 
-También en GitHub Pages: https://angiestrella.github.io/OpticaliaVan-ArkcneyMendoza-main--5-/ (le indica a Google que la oficial es la de Firebase).
+También en GitHub Pages: https://angiestrella.github.io/OpticaliaVan-ArkcneyMendoza-main--5-/ (redirige a opticaliavym.com).
 
 ## Qué se puede hacer
 
