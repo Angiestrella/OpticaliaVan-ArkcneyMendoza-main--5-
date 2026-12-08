@@ -90,14 +90,22 @@ export function aceptarCookies() {
 export function rechazarCookies() {
   const yaCargada = cargada
   guardarPermiso('no')
+  if (yaCargada) {
+    // Primero se apaga Google: si no, vuelve a escribir sus cookies al salir.
+    ;(window as unknown as Record<string, boolean>)[`ga-disable-${ID_MEDICION}`] = true
+    window.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+  }
   borrarCookies()
   // Si ya estaba midiendo, se recarga la página para que Google deje de hacerlo.
   if (yaCargada) location.reload()
 }
 
 // Al abrir la página: si ya había aceptado, se mide desde el principio.
+// Si la había rechazado, se borra cualquier cookie de Google que haya quedado.
 export function iniciarAnalitica() {
-  if (leerPermiso() === 'si') cargar()
+  const permiso = leerPermiso()
+  if (permiso === 'si') cargar()
+  else if (permiso === 'no') borrarCookies()
 }
 
 // Envía un evento (ej. "test_completado"). Si no hay permiso, no hace nada.
