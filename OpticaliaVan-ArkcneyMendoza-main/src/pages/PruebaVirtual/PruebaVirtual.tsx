@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Glasses, LayoutGrid, RotateCcw, SlidersHorizontal, Sun } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { frames } from '../../data'
+import { evento } from '../../utils/analitica'
 import { formatPrice } from '../../utils/formatPrice'
 import { asset } from '../../utils/asset'
 import { useFlechas } from '../../utils/useFlechas'
@@ -103,6 +104,10 @@ export function PruebaVirtual() {
     videoRef,
     escena3dRef: modelo3d.escenaRef,
   })
+  // Estadísticas: cuántas personas llegan a prender la cámara.
+  useEffect(() => {
+    if (camara === 'activa') evento('camara_activada')
+  }, [camara])
   const monturaLista = modelo3d.estado === 'lista'
   const monturaError = modelo3d.estado === 'error'
 
@@ -155,7 +160,7 @@ export function PruebaVirtual() {
               type="button"
               aria-pressed={opcion.clave === claveElegida}
               className={`camara__item ${opcion.clave === claveElegida ? 'camara__item--selected' : ''}`}
-              onClick={() => setClaveElegida(opcion.clave)}
+              onClick={() => { setClaveElegida(opcion.clave); evento('montura_probada', { montura: nombreDe(opcion) }) }}
             >
               {/* La foto sale en el color del modelo 3D. */}
               <span className="camara__item-photo">

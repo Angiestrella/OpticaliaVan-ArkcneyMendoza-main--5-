@@ -1,0 +1,89 @@
+@use "../../styles/variables" as *;
+
+// Tarjeta pequeña abajo a la izquierda (el botón de WhatsApp está a la derecha).
+.cookies-aviso {
+  position: fixed;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 1150;
+  width: min(300px, calc(100vw - 44px));
+  padding: $space-3 $space-4;
+  border: 1px solid $border-color-subtle;
+  border-radius: $radius-md;
+  background: $color-white;
+  box-shadow: 0 8px 26px rgba(18, 58, 75, 0.16);
+  color: rgba($color-black, 0.8);
+  font-size: 12px;
+  line-height: 1.45;
+  animation: cookies-aparece $motion-base $motion-easing both;
+
+  p {
+    margin: 0 0 $space-3;
+  }
+
+  a {
+    color: $color-azul-texto;
+  }
+}
+
+.cookies-aviso__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-2;
+}
+
+.cookies-aviso__boton {
+  min-height: 32px;
+  padding: 0 $space-3;
+  border: $border-width-base solid $color-azul-texto;
+  border-radius: $radius-pill;
+  background: $color-white;
+  color: $color-azul-texto;
+  font-family: $font-text;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background $motion-fast $motion-easing, color $motion-fast $motion-easing;
+
+  &:hover {
+    background: $color-sand;
+  }
+
+  &:focus-visible {
+    outline: $focus-ring-width solid $focus-ring-color;
+    outline-offset: 2px;
+  }
+
+  &--aceptar {
+    background: $color-azul-texto;
+    color: $color-white;
+
+    &:hover {
+      background: $color-azul-titulo;
+    }
+  }
+}
+
+// En celular ocupa el ancho de abajo, por encima del botón de WhatsApp
+// mientras la persona elige.
+@media (max-width: 480px) {
+  .cookies-aviso {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+  }
+}
+
+@keyframes cookies-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookies-aviso {
+    animation: none;
+  }
+}

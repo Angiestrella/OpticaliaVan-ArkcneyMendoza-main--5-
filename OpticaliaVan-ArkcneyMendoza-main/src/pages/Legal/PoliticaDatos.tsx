@@ -5,7 +5,7 @@ import './Legal.scss'
 
 // Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377
 // de 2013, hoy en el Decreto 1074 de 2015). Si cambia algo, actualizar la fecha.
-const VIGENCIA_POLITICA = '30 de noviembre de 2026'
+const VIGENCIA_POLITICA = '8 de diciembre de 2026'
 
 export function PoliticaDatos() {
   const { empresa } = contacto
@@ -68,15 +68,35 @@ export function PoliticaDatos() {
             tu propio dispositivo. No nos llegan ni se guardan.
           </li>
           <li>
-            No usamos cookies de publicidad ni herramientas de analítica o rastreo. La página solo
-            recuerda en tu navegador las respuestas del test “¿Qué gafas van contigo?”, para mostrarte
-            tu resultado si vuelves. Puedes borrarlas desde la configuración de tu navegador.
+            No usamos cookies de publicidad. La página recuerda en tu navegador las respuestas del test
+            “¿Qué gafas van contigo?”, para mostrarte tu resultado si vuelves, y tu decisión sobre las
+            cookies de estadística. Puedes borrarlas desde la configuración de tu navegador.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>4. Para qué usamos tus datos</h2>
+        <h2>4. Cookies de estadística</h2>
+        <p>
+          Si las aceptas en el aviso de cookies, usamos <strong>Google Analytics</strong> para saber, en
+          general, cuántas personas visitan la página, de dónde llegan, qué páginas y monturas ven,
+          cuántas usan el test y la prueba virtual y cuántas tocan los botones de WhatsApp. Esto nos
+          ayuda a mejorar la página.
+        </p>
+        <p>
+          Google recibe datos técnicos, como tu dirección IP, tu ciudad aproximada, tu dispositivo y tu
+          navegador, y puede procesarlos en servidores fuera de Colombia.{' '}
+          <strong>No recibe tu nombre, tu número ni lo que escribes</strong> en los formularios, y no
+          usamos estos datos para publicidad. Guardamos las estadísticas hasta 14 meses.
+        </p>
+        <p>
+          Si las rechazas, no cargamos Google Analytics. Puedes cambiar tu decisión cuando quieras desde
+          el enlace <strong>“Cookies”</strong> al pie de la página.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Para qué usamos tus datos</h2>
         <ul>
           <li>Responder tus preguntas y asesorarte.</li>
           <li>Agendar y confirmar tus citas.</li>
@@ -91,7 +111,7 @@ export function PoliticaDatos() {
       </section>
 
       <section>
-        <h2>5. Con quién compartimos tus datos</h2>
+        <h2>6. Con quién compartimos tus datos</h2>
         <p>Nunca vendemos tus datos. Solo los compartimos cuando hace falta para atenderte:</p>
         <ul>
           <li>Con el laboratorio óptico que fabrica tus lentes, que recibe tu fórmula.</li>
@@ -103,12 +123,13 @@ export function PoliticaDatos() {
           Para funcionar usamos WhatsApp (de Meta) para conversar contigo y Google Firebase para alojar
           esta página. Al visitarla, esos servicios, y los que cargan los tipos de letra y la herramienta
           de detección de rostro (Google y jsDelivr), reciben datos técnicos como tu dirección IP, como
-          pasa con cualquier página web.
+          pasa con cualquier página web. También usamos Google Analytics, solo si aceptas las cookies
+          de estadística (ver el punto 4).
         </p>
       </section>
 
       <section>
-        <h2>6. Cuánto tiempo guardamos tus datos</h2>
+        <h2>7. Cuánto tiempo guardamos tus datos</h2>
         <ul>
           <li>Solicitudes que no terminan en una atención o una compra: hasta 12 meses desde el último contacto.</li>
           <li>Compras, facturas y garantías: el tiempo que exigen las normas contables y comerciales.</li>
@@ -118,7 +139,7 @@ export function PoliticaDatos() {
       </section>
 
       <section>
-        <h2>7. Tus derechos</h2>
+        <h2>8. Tus derechos</h2>
         <ul>
           <li>Conocer, actualizar y corregir tus datos.</li>
           <li>Pedir prueba de la autorización que nos diste.</li>
@@ -130,7 +151,7 @@ export function PoliticaDatos() {
       </section>
 
       <section>
-        <h2>8. Cómo hacer una consulta o un reclamo</h2>
+        <h2>9. Cómo hacer una consulta o un reclamo</h2>
         <p>
           Escríbenos a <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a>, por WhatsApp
           al {empresa.telefono} o visítanos en la óptica. Cuéntanos tu nombre, tu número de contacto y
@@ -152,7 +173,7 @@ export function PoliticaDatos() {
       </section>
 
       <section>
-        <h2>9. Niñas, niños y adolescentes</h2>
+        <h2>10. Niñas, niños y adolescentes</h2>
         <p>
           Si eres menor de edad, pídele a tu mamá, tu papá o tu representante legal que nos escriba o
           que te acompañe. Tratamos los datos de menores solo con su autorización y siempre pensando en
@@ -161,19 +182,19 @@ export function PoliticaDatos() {
       </section>
 
       <section>
-        <h2>10. Tu autorización</h2>
+        <h2>11. Tu autorización</h2>
         <p>
           Al escribirnos, solicitar una cita desde esta página o darnos tus datos en la óptica, nos
           autorizas a usarlos como explica esta política. Puedes retirar esa autorización cuando
-          quieras, por los canales del punto 8.
+          quieras, por los canales del punto 9.
         </p>
       </section>
 
       <section>
-        <h2>11. Vigencia y cambios</h2>
+        <h2>12. Vigencia y cambios</h2>
         <p>
           Esta política rige desde el {VIGENCIA_POLITICA}. Nuestras bases de datos se mantienen
-          mientras la empresa esté en funcionamiento y por los plazos del punto 6. Si cambiamos algo
+          mientras la empresa esté en funcionamiento y por los plazos del punto 7. Si cambiamos algo
           importante, lo publicamos en esta página con la nueva fecha.
         </p>
         <p>

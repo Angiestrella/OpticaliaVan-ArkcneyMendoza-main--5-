@@ -167,9 +167,20 @@ $logo-ancho: 124px;
     color: rgba($color-white, 0.82);
     text-decoration: none;
   }
-  a:hover {
+  a:hover,
+  .footer__cookies:hover {
     color: $color-white;
   }
+}
+
+// "Cookies" es un botón (abre el aviso), pero se ve igual a los enlaces de al lado.
+.footer__cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba($color-white, 0.82);
+  font: inherit;
+  cursor: pointer;
 }
 
 // Tablet: el video un poco más chico, mismos tres bloques.

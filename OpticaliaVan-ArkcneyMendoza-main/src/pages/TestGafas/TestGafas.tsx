@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, History, Sparkles } from 'lucide-react'
 import { frames, opcionesColor } from '../../data'
 import { FaceShapeUpload } from '../../components/FaceShapeUpload/FaceShapeUpload'
 import { alternar } from '../../utils/alternar'
+import { evento } from '../../utils/analitica'
 import { asset } from '../../utils/asset'
 import { categorias } from '../../utils/categorias'
 import { categoriaDelTipo, coloresDelTipo, recomendar } from '../../utils/recomendar'
@@ -111,6 +112,7 @@ export function TestGafas() {
   // Preguntas de una sola respuesta: se marca la opción y avanza solo.
   function elegirYAvanzar(guardar: (id: string) => void, id: string) {
     guardar(id)
+    if (paso === 0) evento('test_iniciado')
     window.clearTimeout(avanceRef.current)
     avanceRef.current = window.setTimeout(() => irA(paso + 1), PAUSA_AL_ELEGIR)
   }
@@ -119,6 +121,7 @@ export function TestGafas() {
   function siguiente() {
     if (paso === PREGUNTAS - 1 && rostro && tipo && estilo) {
       guardarRespuestas({ rostro, tipo, estilo, colores })
+      evento('test_completado', { rostro, tipo, estilo })
     }
     irA(paso + 1)
   }
@@ -259,7 +262,7 @@ export function TestGafas() {
               {/* Con el rostro identificado sigue a la pregunta 2; desde ahí,
                   "Anterior" vuelve a esta ayuda, que es donde estaba. */}
               <FaceShapeUpload
-                onSelect={(shape) => { setRostro(shape); irA(1) }}
+                onSelect={(shape) => { setRostro(shape); evento('rostro_con_foto', { rostro: shape }); irA(1) }}
                 onManual={() => irA(0, 'manual')}
               />
             </div>
@@ -268,7 +271,7 @@ export function TestGafas() {
           {paso === 0 && ayudaRostro && manualRostro && (
             <IdentificarRostroManual
               // Igual que con la foto: identificado el rostro, sigue a la pregunta 2.
-              onIdentificar={(identificado) => { setRostro(identificado); irA(1) }}
+              onIdentificar={(identificado) => { setRostro(identificado); evento('rostro_sin_foto', { rostro: identificado }); irA(1) }}
               // Solo se llega aquí desde la ayuda con foto: "Volver" regresa a ella.
               onVolver={() => atras(rutaDelPaso(0, 'foto'))}
             />

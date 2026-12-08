@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from '../Navbar/Navbar'
 import { Footer } from '../Footer/Footer'
 import { WhatsAppFloat } from '../WhatsAppFloat/WhatsAppFloat'
+import { CookiesAviso } from '../CookiesAviso/CookiesAviso'
 import { useRevealOnScroll } from '../../utils/useRevealOnScroll'
 import { useScrollAlCambiarDeRuta } from '../../utils/useScrollAlCambiarDeRuta'
 import { useSeo } from '../../utils/useSeo'
@@ -55,6 +56,7 @@ export function Layout() {
       {/* No en la agenda ni en el probador: taparía sus botones y la fila de
           monturas (el probador ya tiene "Personaliza tus lentes"). */}
       {!['/agenda', '/prueba-virtual'].includes(normalizarRuta(pathname)) && <WhatsAppFloat />}
+      <CookiesAviso />
     </>
   )
 }

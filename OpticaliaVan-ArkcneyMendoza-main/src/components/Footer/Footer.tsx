@@ -5,6 +5,7 @@ import { contacto } from '../../data'
 import { useEnlacesSitio } from '../../utils/sitemap'
 import { buildWhatsappUrl } from '../../utils/whatsapp'
 import { asset } from '../../utils/asset'
+import { ABRIR_AVISO_COOKIES } from '../CookiesAviso/CookiesAviso'
 import './Footer.scss'
 
 export function Footer() {
@@ -103,6 +104,9 @@ export function Footer() {
           <span>© {currentYear} {contacto.empresa.razonSocial} · NIT {contacto.empresa.nit}</span>
           <Link to="/politica-de-datos">Política de datos</Link>
           <Link to="/condiciones-de-compra">Condiciones de compra</Link>
+          <button type="button" className="footer__cookies" onClick={() => window.dispatchEvent(new Event(ABRIR_AVISO_COOKIES))}>
+            Cookies
+          </button>
           <Link to="/">Volver al inicio <span aria-hidden="true">↑</span></Link>
         </div>
       </div>
