@@ -17,18 +17,6 @@ export interface Modelo3D {
   sol?: Modelo3D
 }
 
-// Montura de muestra que aparece primera en la lista del probador.
-export const monturaReferencia: { id: string; name: string; image: string; modelo: Modelo3D } = {
-  id: 'montura-3d',
-  name: 'Modelo 3D con patas',
-  image: asset('/gafas/montura-referencia.webp'),
-  modelo: {
-    model: asset('/gafas/3d/montura-3d.glb'),
-    centro: [0, 0.02284, 0.06702],
-    escala: 1,
-  },
-}
-
 // El archivo es public/gafas/3d/<nombre>-3d.glb.
 const modelo = (nombre: string, centro: Modelo3D['centro'], color?: string): Modelo3D => ({ model: asset(`/gafas/3d/${nombre}-3d.glb`), centro, color })
 

@@ -7,7 +7,7 @@ import { formatPrice } from '../../utils/formatPrice'
 import { asset } from '../../utils/asset'
 import { useFlechas } from '../../utils/useFlechas'
 import { useVolver } from '../../utils/useVolver'
-import { modelosPorMontura, monturaReferencia, tienePruebaVirtual } from './modelos3d'
+import { modelosPorMontura, tienePruebaVirtual } from './modelos3d'
 import { useCamara, type CamaraFallo } from './useCamara'
 import { useModelo3D } from './useModelo3D'
 import { useSeguimientoRostro } from './useSeguimientoRostro'
@@ -99,15 +99,14 @@ export function PruebaVirtual() {
   }, [])
   const elegida = todas.find((o) => o.clave === claveElegida)
   const seleccionada = elegida?.frame
-  const esMonturaReferencia = claveElegida === monturaReferencia.id
   // Gafas 2 en 1: se prueban como oftálmicas o con el clip de sol puesto. La
   // elección se mantiene al pasar a otra 2 en 1; en las demás no aplica.
   const [conClip, setConClip] = useState(false)
   const modeloSol = elegida?.modelo.sol
   const usaClip = conClip && !!modeloSol
-  const modelo3dElegido = esMonturaReferencia ? monturaReferencia.modelo : (usaClip ? modeloSol : elegida?.modelo) ?? null
+  const modelo3dElegido = (usaClip ? modeloSol : elegida?.modelo) ?? null
   const nombreDe = (o: (typeof todas)[number]) => o.variosColores ? `${o.frame.name} · ${o.color.label}` : o.frame.name
-  const nombreMontura = elegida ? `${nombreDe(elegida)}${usaClip ? ' con clip de sol' : ''}` : esMonturaReferencia ? monturaReferencia.name : null
+  const nombreMontura = elegida ? `${nombreDe(elegida)}${usaClip ? ' con clip de sol' : ''}` : null
 
   const videoRef = useRef<HTMLVideoElement>(null)
   const overlay3dRef = useRef<HTMLCanvasElement>(null)
@@ -227,11 +226,11 @@ export function PruebaVirtual() {
       {nombreMontura && (
         <div className="camara__panel">
             <div className="camara__elegida">
-              <img src={elegida ? asset(elegida.color.image) : monturaReferencia.image} alt="" decoding="async" />
+              {elegida && <img src={asset(elegida.color.image)} alt="" decoding="async" />}
               <p>
                 <span>Estás probando</span>
                 <strong>{nombreMontura}</strong>
-                <span>{seleccionada ? `Desde ${formatPrice(seleccionada.price)}` : 'Modelo de muestra'}</span>
+                {seleccionada && <span>Desde {formatPrice(seleccionada.price)}</span>}
               </p>
             </div>
             {modeloSol && (
@@ -281,19 +280,6 @@ export function PruebaVirtual() {
         <h2 id="camara-explorar-titulo" tabIndex={-1}>Hay más gafas esperando por ti</h2>
         <p className="camara__explorar-texto">Toca "Probar" y mírala en tu cámara sin salir de aquí.</p>
         <div className="camara__lista camara__lista--todas" ref={flechasExplorar}>
-          <button
-            type="button"
-            aria-pressed={esMonturaReferencia}
-            className={`camara__item ${esMonturaReferencia ? 'camara__item--selected' : ''}`}
-            onClick={() => setClaveElegida(monturaReferencia.id)}
-          >
-            <span className="camara__item-photo">
-              <img src={monturaReferencia.image} alt="" loading="lazy" decoding="async" />
-              <span className="camara__item-probar" aria-hidden="true">{esMonturaReferencia ? 'Puesta ✓' : 'Probar'}</span>
-            </span>
-            <span className="camara__item-name">{monturaReferencia.name}</span>
-            <span className="camara__item-price">Modelo de muestra</span>
-          </button>
           {opcionesPorExplorar.map(tarjetaProbar)}
           {sinPrueba.map((frame) => (
             <article key={frame.id} className="camara__ficha">
