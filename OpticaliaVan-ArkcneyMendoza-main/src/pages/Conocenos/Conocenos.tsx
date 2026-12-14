@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Eye, MapPin } from 'lucide-react'
 import { asset } from '../../utils/asset'
 import { NuestraOptica } from './NuestraOptica'
@@ -29,6 +29,8 @@ function LogoTikTok({ size = 28 }: { size?: number }) {
 
 export function Conocenos() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  // En celular va una versión vertical del mismo saludo (ver Conocenos.scss).
+  const [archivoVideo] = useState(() => (window.matchMedia('(max-width: 600px)').matches ? 'conocenos-celular' : 'conocenos'))
 
   // Video de fondo: un saludo corto, sin sonido y sin controles, que se repite.
   // Los navegadores solo dejan reproducir automáticamente un video silenciado.
@@ -89,11 +91,11 @@ export function Conocenos() {
           preload="auto"
           disablePictureInPicture
           disableRemotePlayback
-          poster={asset('/videos/conocenos-poster.webp')}
+          poster={asset(`/videos/${archivoVideo}-poster.webp`)}
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src={asset('/videos/conocenos.mp4')} type="video/mp4" />
+          <source src={asset(`/videos/${archivoVideo}.mp4`)} type="video/mp4" />
           Tu navegador no puede reproducir este video.
         </video>
         <div className="about-hero__veil" />
