@@ -4,7 +4,7 @@ import { buildWhatsappUrl } from '../../utils/whatsapp'
 import './WhatsAppFloat.scss'
 
 export function WhatsAppFloat() {
-  const whatsappUrl = buildWhatsappUrl(contacto.whatsapp, 'Hola, quiero recibir información sobre sus gafas.')
+  const whatsappUrl = buildWhatsappUrl(contacto.whatsapp, '¡Hola! 💙 Me gustaría recibir asesoría para cuidar mi visión y elegir mis gafas.')
 
   // <aside>: es ayuda aparte del contenido principal; así el botón queda
   // dentro de una zona de la página que el lector de pantalla puede nombrar.
